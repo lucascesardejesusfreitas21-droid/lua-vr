@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-zinc-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200;
+  }
+}
+
+.glass-panel {
+  @apply bg-zinc-900/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+}
+
+.neo-button {
+  @apply px-4 py-2 rounded-xl font-medium transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.neo-input {
+  @apply bg-zinc-900/50 border border-white/1 border-white/5 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all placeholder:text-zinc-600;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:border-white/10 hover:bg-white/5;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+}
+
+/* Markdown styling */
+.markdown-body {
+  @apply text-zinc-300 leading-relaxed space-y-4 text-[15px];
+}
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply text-zinc-100 font-display font-bold mt-8 mb-4 tracking-tight;
+}
+.markdown-body h1 { @apply text-2xl; }
+.markdown-body h2 { @apply text-xl; }
+.markdown-body h3 { @apply text-lg; }
+.markdown-body p {
+  @apply mb-4 opacity-90;
+}
+.markdown-body ul {
+  @apply list-disc pl-6 mb-6 space-y-2;
+}
+.markdown-body code {
+  @apply font-mono text-sm bg-zinc-800/50 px-1.5 py-0.5 rounded border border-white/5 text-emerald-400;
+}
+.markdown-body pre {
+  @apply bg-zinc-900/80 p-4 rounded-xl border border-white/5 overflow-x-auto my-6;
+}
+.markdown-body pre code {
+  @apply bg-transparent p-0 border-none text-zinc-300;
+}
+.markdown-body a {
+  @apply text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-colors;
+}
+.markdown-body blockquote {
+  @apply border-l-2 border-emerald-500/50 pl-4 italic text-zinc-400 my-6;
+}
